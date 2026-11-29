@@ -1,16 +1,30 @@
 
-/* =================================
-   MARTA — CREATIVE WORLD
-================================= */
+/* =========================================
+   MARTA — MY LITTLE CREATIVE WORLD
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap');
 
 :root {
-    --paper: #f7f3e9;
-    --pink: #f4bfd2;
-    --ink: #24211f;
-    --green: #345743;
-    --blue: #3655a5;
-    --yellow: #f5df65;
+
+    --paper: #f5f4eb;
+    --ink: #292722;
+
+    --pink: #e87999;
+    --yellow: #e5b638;
+    --orange: #ed8c32;
+    --green: #a4ad77;
+    --purple: #9474b5;
+    --blue: #8bc7d7;
+
+    --handwriting: 'Caveat', cursive;
+
 }
+
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -20,14 +34,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
 }
 
 body {
+
     background: var(--paper);
     color: var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
+
+    font-family: var(--handwriting);
+
     overflow-x: hidden;
+
 }
 
 a {
@@ -37,6 +54,7 @@ a {
 
 button {
     font: inherit;
+    color: inherit;
     cursor: pointer;
 }
 
@@ -46,573 +64,588 @@ img {
 }
 
 
-/* =================================
-   NAVIGATION — HANDWRITING
-================================= */
+/* =========================================
+   HANDWRITTEN NAVIGATION
+========================================= */
 
 .navigation {
-    position: fixed;
-    top: 0;
-    left: 0;
+
     width: 100%;
-    z-index: 100;
+    padding: 22px 4% 12px;
+
+}
+
+.menu {
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 20px 4%;
-    background: rgba(247, 243, 233, 0.94);
-    backdrop-filter: blur(12px);
+    gap: 25px;
+
 }
 
-.signature img {
-    width: 85px;
-    max-height: 38px;
-    object-fit: contain;
-}
+.menu-right {
 
-.navigation nav {
     display: flex;
     align-items: center;
-    gap: 30px;
+
+    gap: clamp(18px, 3vw, 45px);
+
 }
 
-.navigation nav a {
+.menu a {
+
     position: relative;
-    transition: transform 0.25s ease;
+
+    display: inline-block;
+
+    font-size: clamp(20px, 2vw, 29px);
+    font-weight: 500;
+
+    transition: transform 0.2s ease;
+
 }
 
-.navigation nav a img {
-    height: 23px;
-    width: auto;
-    object-fit: contain;
+.menu a:nth-child(odd) {
+    transform: rotate(-3deg);
 }
 
-.navigation nav a:hover {
-    transform: rotate(-5deg) scale(1.1);
+.menu a:nth-child(even) {
+    transform: rotate(2deg);
 }
 
-.navigation nav a::after {
+.menu a:hover {
+
+    transform: rotate(-5deg) scale(1.08);
+
+}
+
+.menu a::after {
+
     content: "";
+
     position: absolute;
-    bottom: -6px;
+
+    bottom: -3px;
     left: 0;
+
     width: 100%;
-    height: 2px;
-    background: var(--pink);
+    height: 5px;
+
+    border-bottom: 2px solid var(--pink);
     border-radius: 50%;
+
     transform: scaleX(0) rotate(-3deg);
+    transform-origin: left;
+
     transition: transform 0.25s ease;
+
 }
 
-.navigation nav a:hover::after {
+.menu a:hover::after {
+
     transform: scaleX(1) rotate(-3deg);
+
 }
 
 
-/* =================================
-   INTRO — ORIGINAL MARTA LETTERING
-================================= */
+/* =========================================
+   ORIGINAL MARTA LETTERING
+========================================= */
 
 .intro {
-    position: relative;
-    min-height: 100svh;
-    padding: 110px 5% 50px;
+
+    width: 100%;
+
+    padding: 20px 4% 0;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    background: var(--paper);
-}
-
-.intro-content {
-    width: 100%;
-    text-align: center;
-}
-
-.intro-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 30px;
-
-    animation: appear 1s ease both;
 }
 
 .marta-title {
-    width: 92%;
-    max-width: 1400px;
-    max-height: 60vh;
+
+    display: block;
+
+    width: 100%;
+    max-width: 1250px;
+
+    height: auto;
+    max-height: 36vh;
+
     object-fit: contain;
-    margin: 0 auto;
 
     mix-blend-mode: multiply;
 
-    animation: martaEntrance 1.4s
-        cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: titleAppear 0.8s ease both;
+
 }
 
-.intro-description {
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 30px auto 20px;
+@keyframes titleAppear {
 
-    animation: appear 1s 0.5s ease both;
-}
-
-.enter-button {
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    padding: 15px 28px;
-    transform: rotate(-3deg);
-    transition: all 0.3s ease;
-
-    animation: appear 1s 0.8s ease both;
-}
-
-.enter-button:hover {
-    background: var(--pink);
-    transform: rotate(3deg) scale(1.05);
-}
-
-@keyframes martaEntrance {
     from {
+
         opacity: 0;
-        transform: translateY(35px) scale(0.96);
+        transform: translateY(10px);
+
     }
 
     to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
 
-@keyframes appear {
-    from {
-        opacity: 0;
+        opacity: 1;
+        transform: translateY(0);
+
     }
 
-    to {
-        opacity: 1;
-    }
 }
 
 
-/* =================================
-   THE INTERACTIVE DESK
-================================= */
+/* =========================================
+   ILLUSTRATED DESK
+========================================= */
 
 .desk-section {
-    position: relative;
+
     width: 100%;
-    min-height: 100svh;
-    background: #d7bca4;
-    overflow: hidden;
+
+    padding: 15px 3% 35px;
+
 }
 
-.desk-heading {
-    position: absolute;
-    top: 30px;
-    left: 4%;
-    z-index: 5;
+.desk-world {
 
-    pointer-events: none;
-}
-
-.desk-heading h1 {
-    font-size: clamp(18px, 2vw, 30px);
-    font-weight: 400;
-    margin-bottom: 8px;
-}
-
-.desk-heading p {
-    max-width: 260px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-
-/* THREE.JS ENVIRONMENT */
-
-#desk-container {
     position: relative;
+
     width: 100%;
-    height: 100svh;
-    min-height: 550px;
-    overflow: hidden;
+    max-width: 1150px;
+
+    margin: 0 auto;
+
+    isolation: isolate;
+
 }
 
-#desk-canvas {
+.desk-illustration {
+
     display: block;
+
     width: 100%;
-    height: 100%;
+    height: auto;
 
-    outline: none;
-    cursor: grab;
-    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    animation: deskAppear 1s ease both;
+
 }
 
-#desk-canvas:active {
-    cursor: grabbing;
-}
+@keyframes deskAppear {
 
-
-/* =================================
-   LOADING SCREEN
-================================= */
-
-#loading-screen {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--paper);
-    transition: opacity 0.7s ease;
-}
-
-#loading-screen p {
-    font-size: 16px;
-    animation: loading 1.5s infinite alternate;
-}
-
-#loading-screen.hidden {
-    opacity: 0;
-    pointer-events: none;
-}
-
-@keyframes loading {
     from {
-        opacity: 0.35;
+
+        opacity: 0;
+        transform: translateY(12px);
+
     }
 
     to {
+
         opacity: 1;
+        transform: translateY(0);
+
     }
+
 }
 
 
-/* =================================
-   OBJECT LABELS
-================================= */
+/* =========================================
+   INVISIBLE INTERACTIVE AREAS
+========================================= */
 
-#object-label {
+.hotspot {
+
     position: absolute;
-    z-index: 15;
 
-    padding: 9px 15px;
-    background: var(--paper);
-    color: var(--ink);
+    display: block;
 
-    border: 1px solid var(--ink);
-    border-radius: 3px;
+    padding: 0;
 
-    font-size: 12px;
-    transform: rotate(-3deg);
-    box-shadow: 3px 4px 0 #00000020;
-
-    pointer-events: none;
-}
-
-#object-label[hidden] {
-    display: none;
-}
-
-
-/* =================================
-   LIGHTING & CAMERA CONTROLS
-================================= */
-
-.desk-controls {
-    position: absolute;
-    bottom: 65px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 20;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    padding: 12px 18px;
-    width: max-content;
-    max-width: 94%;
-
-    background: rgba(247, 243, 233, 0.92);
-    backdrop-filter: blur(12px);
-
-    border: 1px solid #24211f30;
-    border-radius: 8px;
-}
-
-.desk-controls > button {
     background: transparent;
     border: none;
-    font-size: 12px;
-    padding: 8px;
-    transition: transform 0.2s ease;
-}
 
-.desk-controls > button:hover {
-    transform: rotate(-4deg);
-    text-decoration: underline;
-}
+    cursor: pointer;
 
-.light-colors {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 12px;
-    border-left: 1px solid #24211f30;
-    border-right: 1px solid #24211f30;
-}
+    z-index: 2;
 
-.color-button {
-    width: 23px;
-    height: 23px;
-    border-radius: 50%;
-    border: 1px solid #24211f50;
-    transition: transform 0.2s ease;
-}
+    -webkit-tap-highlight-color: transparent;
 
-.color-button:hover {
-    transform: scale(1.2);
-}
-
-.color-button.active {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-}
-
-.warm {
-    background: #ffe4b5;
-}
-
-.pink {
-    background: #ff85b3;
-}
-
-.blue {
-    background: #729bff;
-}
-
-.green {
-    background: #9bdfaa;
 }
 
 
-/* =================================
-   EXPLORATION INSTRUCTIONS
-================================= */
+/* COMPUTER */
 
-.desk-instructions {
+.computer {
+
+    left: 46%;
+    top: 48%;
+
+    width: 16%;
+    height: 20%;
+
+}
+
+
+/* BOOKS */
+
+.books {
+
+    left: 36%;
+    top: 26%;
+
+    width: 16%;
+    height: 18%;
+
+}
+
+
+/* PHOTOGRAPHY BOARD */
+
+.photographs {
+
+    left: 45%;
+    top: 1%;
+
+    width: 32%;
+    height: 23%;
+
+}
+
+
+/* SKETCHBOOK */
+
+.sketchbook {
+
+    left: 68%;
+    top: 53%;
+
+    width: 12%;
+    height: 13%;
+
+}
+
+
+/* BIG PLANT */
+
+.plant {
+
+    left: 3%;
+    top: 0;
+
+    width: 32%;
+    height: 47%;
+
+}
+
+
+/* FLOWERS */
+
+.flowers {
+
+    left: 74%;
+    top: 10%;
+
+    width: 23%;
+    height: 34%;
+
+}
+
+
+/* CRYSTALS */
+
+.crystals {
+
+    left: 17%;
+    top: 54%;
+
+    width: 13%;
+    height: 12%;
+
+}
+
+
+/* PENCILS */
+
+.pencils {
+
+    left: 29%;
+    top: 53%;
+
+    width: 11%;
+    height: 15%;
+
+}
+
+
+/* CHAIR */
+
+.chair {
+
+    left: 60%;
+    top: 53%;
+
+    width: 37%;
+    height: 46%;
+
+    z-index: 1;
+
+}
+
+
+/* =========================================
+   HANDWRITTEN OBJECT NOTES
+========================================= */
+
+.object-note {
+
     position: absolute;
-    bottom: 20px;
-    left: 0;
-    width: 100%;
-    z-index: 5;
 
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 24px;
+    left: 50%;
+    top: -12px;
 
-    padding: 0 20px;
-    font-size: 10px;
+    transform:
+        translate(-50%, -100%)
+        rotate(-5deg);
+
+    padding: 5px 12px;
+
+    font-family: var(--handwriting);
+    font-size: clamp(16px, 2.5vw, 28px);
+
+    font-weight: 600;
+    line-height: 1;
+
     color: var(--ink);
+    background: var(--paper);
+
+    white-space: nowrap;
+
+    opacity: 0;
 
     pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.25s ease;
+
 }
 
+.object-note::after {
 
-/* =================================
-   OBJECT VIEWER
-================================= */
+    content: "↓";
 
-#object-viewer {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-
-    width: min(850px, 90vw);
-    max-height: 90vh;
-    overflow-y: auto;
-
-    padding: 40px;
-    background: var(--paper);
-    color: var(--ink);
-
-    border: 1px solid var(--ink);
-    border-radius: 4px;
-    box-shadow: 10px 15px 50px #00000030;
-}
-
-#object-viewer::backdrop {
-    background: rgba(25, 20, 25, 0.6);
-    backdrop-filter: blur(8px);
-}
-
-#close-viewer {
     position: absolute;
-    top: 12px;
-    right: 18px;
 
-    font-size: 32px;
-    background: none;
-    border: none;
-}
+    left: 50%;
+    bottom: -23px;
 
-#viewer-title {
     font-size: 25px;
-    font-weight: 400;
-    margin-bottom: 25px;
+
+    transform: rotate(-12deg);
+
 }
 
-#viewer-content {
-    width: 100%;
+.hotspot:hover,
+.hotspot:focus-visible,
+.hotspot.is-active {
+
+    z-index: 5;
+
 }
 
-#viewer-content img,
-#viewer-content video {
-    width: 100%;
-    max-height: 65vh;
-    object-fit: contain;
-}
+.hotspot:hover .object-note,
+.hotspot:focus-visible .object-note,
+.hotspot.is-active .object-note {
 
-#viewer-content iframe {
-    width: 100%;
-    height: 55vh;
-    border: none;
-}
+    opacity: 1;
 
-#viewer-link {
-    display: inline-block;
-    margin-top: 20px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--ink);
-}
+    transform:
+        translate(-50%, -100%)
+        rotate(3deg);
 
-#viewer-link[hidden] {
-    display: none;
 }
 
 
-/* =================================
+/* =========================================
+   LITTLE HANDWRITTEN CAPTION
+========================================= */
+
+.desk-caption {
+
+    margin: 15px auto 0;
+
+    text-align: center;
+
+    font-family: var(--handwriting);
+    font-size: clamp(19px, 2.5vw, 28px);
+
+    transform: rotate(-2deg);
+
+}
+
+
+/* =========================================
    FOOTER
-================================= */
+========================================= */
 
 footer {
+
     display: flex;
+
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
+
     gap: 20px;
 
     padding: 25px 4%;
-    background: var(--pink);
-    font-size: 11px;
+
+    font-family: var(--handwriting);
+    font-size: 19px;
+
 }
 
 footer a:hover {
-    text-decoration: underline;
+
+    color: var(--pink);
+
 }
 
 
-/* =================================
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 2px dashed var(--purple);
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
    MOBILE
-================================= */
+========================================= */
 
 @media (max-width: 768px) {
 
     .navigation {
-        padding: 15px 4%;
+
+        padding: 15px 5%;
+
+    }
+
+    .menu {
+
         gap: 15px;
+
     }
 
-    .signature img {
-        width: 55px;
-    }
+    .menu-right {
 
-    .navigation nav {
-        gap: 12px;
+        gap: 14px;
+
         flex-wrap: wrap;
         justify-content: flex-end;
+
     }
 
-    .navigation nav a img {
-        height: 16px;
+    .menu a {
+
+        font-size: 21px;
+
     }
 
     .intro {
-        padding: 100px 5% 40px;
+
+        padding: 25px 3% 0;
+
     }
 
     .marta-title {
-        width: 100%;
+
+        max-height: none;
+
     }
 
-    .intro-label {
-        font-size: 9px;
+    .desk-section {
+
+        padding: 25px 2%;
+
     }
 
-    .intro-description {
-        font-size: 13px;
+    .desk-caption {
+
+        margin-top: 20px;
+
     }
 
-    .desk-heading {
-        top: 20px;
-    }
+    .object-note {
 
-    .desk-controls {
-        flex-wrap: wrap;
-        gap: 5px;
-        bottom: 85px;
-        padding: 8px;
-    }
+        font-size: 17px;
 
-    .desk-controls > button {
-        font-size: 10px;
-    }
+        padding: 4px 8px;
 
-    .desk-instructions {
-        font-size: 9px;
-    }
-
-    #object-viewer {
-        padding: 30px 20px;
     }
 
     footer {
-        font-size: 10px;
+
+        font-size: 16px;
+
     }
+
 }
 
 
-/* ACCESSIBILITY */
+/* SMALL SCREENS */
+
+@media (max-width: 400px) {
+
+    .menu-right {
+
+        gap: 10px;
+
+    }
+
+    .menu a {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
     html {
+
         scroll-behavior: auto;
+
     }
 
     *,
     *::before,
     *::after {
+
         animation: none !important;
         transition: none !important;
-    }
-}
 
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 5px;
+    }
+
 }
