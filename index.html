@@ -6,296 +6,225 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Portfolio — Graphic Design</title>
+    <title>Marta — Creative World</title>
 
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+
+    <!-- THREE.JS -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- HANDWRITTEN NAVIGATION -->
 
-    <header>
-        <a href="#top" class="logo">PORTFOLIO ©</a>
+    <header class="navigation">
+
+        <a href="index.html" class="signature">
+            <img src="handwriting/signature.png" alt="Marta">
+        </a>
 
         <nav>
-            <a href="#works">Works</a>
-            <a href="#sketches">Sketches & Experimental</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+
+            <a href="index.html">
+                <img src="handwriting/home.png" alt="Home">
+            </a>
+
+            <a href="work.html">
+                <img src="handwriting/works.png" alt="Works">
+            </a>
+
+            <a href="sketches.html">
+                <img src="handwriting/sketches.png" alt="Sketches & Experimental">
+            </a>
+
+            <a href="about.html">
+                <img src="handwriting/about.png" alt="About">
+            </a>
+
+            <a href="about.html#contact">
+                <img src="handwriting/contact.png" alt="Contact">
+            </a>
+
         </nav>
+
     </header>
 
-    <main id="top">
 
-        <!-- HOMEPAGE -->
+    <main>
 
-        <section class="hero">
+        <!-- INTRO / ORIGINAL HANDWRITING -->
 
-            <span class="eyebrow">
-                GRAPHIC DESIGN / VISUAL EXPLORATIONS
-            </span>
+        <section class="intro" id="home">
 
-            <h1>
-                Selected<br>
-                works<span class="accent">.</span>
-            </h1>
+            <div class="intro-content">
 
-            <p class="intro">
-                A collection of projects, experiments
-                and things in between.
-            </p>
+                <p class="intro-label">
+                    Graphic design & visual explorations
+                </p>
 
-        </section>
+                <img
+                    src="handwriting/marta.png"
+                    alt="MARTA"
+                    class="marta-title"
+                >
 
+                <p class="intro-description">
+                    A little bit of everything that makes me, me.
+                </p>
 
-        <!-- WORKS -->
-
-        <section id="works">
-
-            <span class="eyebrow">01 / PROJECTS</span>
-
-            <h2>Works</h2>
-
-            <div class="works">
-
-                <article class="project">
-                    <div class="placeholder">
-                        IMAGES TO BE ADDED
-                    </div>
-
-                    <h3>Websites</h3>
-                    <small>Digital design</small>
-                </article>
-
-                <article class="project">
-                    <div class="placeholder">
-                        IMAGES TO BE ADDED
-                    </div>
-
-                    <h3>Magazine</h3>
-                    <small>Editorial design</small>
-                </article>
-
-                <article class="project">
-                    <div class="placeholder">
-                        WORK IN PROGRESS
-                    </div>
-
-                    <h3>Visual identity</h3>
-                    <small>Identity design</small>
-                </article>
+                <button class="enter-button" id="enter-desk">
+                    Explore my world ↓
+                </button>
 
             </div>
 
         </section>
 
 
-        <!-- SKETCHES & EXPERIMENTAL -->
+        <!-- INTERACTIVE 3D DESK -->
 
-        <section id="sketches">
+        <section class="desk-section" id="desk">
 
-            <span class="eyebrow">02 / VISUAL DIARY</span>
+            <div class="desk-heading">
 
-            <h2>Sketches &<br>Experimental</h2>
+                <h1>Welcome to my desk!</h1>
 
-            <div class="gallery">
-
-                <figure>
-                    <img
-                        src="assets/20250127141334424_page-0005.jpg"
-                        alt="Sketchbook 01"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Sketchbook / 01</span>
-                        <span>01</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/1662025.gif"
-                        alt="Azores motion experiment"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Azores / Motion</span>
-                        <span>02</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/postcardtipografia-03.jpg"
-                        alt="Porto postcard"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Porto / Postcard</span>
-                        <span>03</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/radium.png"
-                        alt="Radium typography"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Radium / Typography</span>
-                        <span>04</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/cartaz.jpg"
-                        alt="Tremor poster"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Tremor / Poster</span>
-                        <span>05</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/20250127141334424_page-0006.jpg"
-                        alt="Sketchbook 02"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Sketchbook / 02</span>
-                        <span>06</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <video
-                        src="assets/esqueiro.mp4"
-                        controls
-                        muted
-                        loop
-                        playsinline
-                        preload="metadata">
-                    </video>
-
-                    <figcaption>
-                        <span>Video experiment</span>
-                        <span>07</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/postcardtipografia-02.jpg"
-                        alt="São Miguel postcard"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>São Miguel / Postcard</span>
-                        <span>08</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/H.jpg"
-                        alt="Graphic intervention"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Graphic intervention</span>
-                        <span>09</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/animacaocatrinas.gif"
-                        alt="Catrinas animated lettering"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Catrinas / Lettering</span>
-                        <span>10</span>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img
-                        src="assets/postcardtipografia-01.jpg"
-                        alt="Madrid postcard"
-                        loading="lazy"
-                        tabindex="0">
-
-                    <figcaption>
-                        <span>Madrid / Postcard</span>
-                        <span>11</span>
-                    </figcaption>
-                </figure>
+                <p>
+                    Pick things up, move around
+                    and discover what's hiding here.
+                </p>
 
             </div>
 
-        </section>
+
+            <!-- THREE.JS CANVAS -->
+
+            <div id="desk-container">
+
+                <canvas id="desk-canvas"></canvas>
+
+                <div id="loading-screen">
+                    <p>Getting my desk ready...</p>
+                </div>
+
+                <div id="object-label" hidden></div>
+
+            </div>
 
 
-        <!-- ABOUT -->
+            <!-- DESK CONTROLS -->
 
-        <section id="about">
+            <div class="desk-controls">
 
-            <span class="eyebrow">03 / INFO</span>
+                <button id="toggle-light">
+                    Light on / off
+                </button>
 
-            <h2>About</h2>
+                <div class="light-colors">
 
-            <p>Biography to be added.</p>
+                    <button
+                        class="color-button warm"
+                        data-color="#ffe4b5"
+                        aria-label="Warm light">
+                    </button>
 
-        </section>
+                    <button
+                        class="color-button pink"
+                        data-color="#ff85b3"
+                        aria-label="Pink light">
+                    </button>
+
+                    <button
+                        class="color-button blue"
+                        data-color="#729bff"
+                        aria-label="Blue light">
+                    </button>
+
+                    <button
+                        class="color-button green"
+                        data-color="#9bdfaa"
+                        aria-label="Green light">
+                    </button>
+
+                </div>
+
+                <button id="reset-camera">
+                    Reset view
+                </button>
+
+                <button id="reset-objects">
+                    Tidy up!
+                </button>
+
+            </div>
 
 
-        <!-- CONTACT -->
+            <!-- INSTRUCTIONS -->
 
-        <section id="contact">
+            <div class="desk-instructions">
 
-            <span class="eyebrow">04 / GET IN TOUCH</span>
+                <span>Drag the background to look around.</span>
 
-            <h2>Contact</h2>
+                <span>Scroll to zoom.</span>
 
-            <p>Contact details to be added.</p>
+                <span>Drag objects to move them.</span>
+
+                <span>Double click to explore.</span>
+
+            </div>
 
         </section>
 
     </main>
 
 
+    <!-- OBJECT INSPECTION -->
+
+    <dialog id="object-viewer">
+
+        <button id="close-viewer" aria-label="Close">
+            ×
+        </button>
+
+        <h2 id="viewer-title"></h2>
+
+        <div id="viewer-content"></div>
+
+        <a id="viewer-link" hidden>
+            Explore project ↗
+        </a>
+
+    </dialog>
+
+
     <!-- FOOTER -->
 
     <footer>
-        <small>PORTFOLIO / FIRST EDITION</small>
 
-        <a href="#top">Back to top ↑</a>
+        <span>Made with curiosity & a little chaos.</span>
+
+        <a href="#home">Back to top ↑</a>
+
+        <span>Marta © 2026</span>
+
     </footer>
 
 
-    <!-- IMAGE LIGHTBOX -->
+    <!-- JAVASCRIPT -->
 
-    <dialog>
-        <button autofocus>Close ×</button>
-        <img src="" alt="">
-    </dialog>
+    <script src="script.js" defer></script>
+
+    <script type="module" src="desk.js"></script>
 
 </body>
+
 </html>
+
