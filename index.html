@@ -3,22 +3,16 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Marta — Creative World</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Marta — Portfolio</title>
 
     <link rel="stylesheet" href="styles.css">
 
-    <!-- THREE.JS -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
-    }
-    </script>
 </head>
 
 <body>
@@ -27,31 +21,23 @@
 
     <header class="navigation">
 
-        <a href="index.html" class="signature">
-            <img src="handwriting/signature.png" alt="Marta">
-        </a>
+        <nav class="menu">
 
-        <nav>
-
-            <a href="index.html">
-                <img src="handwriting/home.png" alt="Home">
+            <a href="index.html" class="home-link">
+                Home
             </a>
 
-            <a href="work.html">
-                <img src="handwriting/works.png" alt="Works">
-            </a>
+            <div class="menu-right">
 
-            <a href="sketches.html">
-                <img src="handwriting/sketches.png" alt="Sketches & Experimental">
-            </a>
+                <a href="work.html">Works</a>
 
-            <a href="about.html">
-                <img src="handwriting/about.png" alt="About">
-            </a>
+                <a href="sketches.html">Sketches</a>
 
-            <a href="about.html#contact">
-                <img src="handwriting/contact.png" alt="Contact">
-            </a>
+                <a href="about.html">About</a>
+
+                <a href="about.html#contact">Contact</a>
+
+            </div>
 
         </nav>
 
@@ -60,171 +46,178 @@
 
     <main>
 
-        <!-- INTRO / ORIGINAL HANDWRITING -->
+        <!-- ORIGINAL MARTA LETTERING -->
 
         <section class="intro" id="home">
 
-            <div class="intro-content">
-
-                <p class="intro-label">
-                    Graphic design & visual explorations
-                </p>
-
-                <img
-                    src="handwriting/marta.jpg"
-                    alt="MARTA"
-                    class="marta-title"
-                >
-
-                <p class="intro-description">
-                    A little bit of everything that makes me, me.
-                </p>
-
-                <button class="enter-button" id="enter-desk">
-                    Explore my world ↓
-                </button>
-
-            </div>
+            <img
+                class="marta-title"
+                src="handwriting/marta.jpg"
+                alt="MARTA"
+            >
 
         </section>
 
 
-        <!-- INTERACTIVE 3D DESK -->
+        <!-- MY ILLUSTRATED DESK -->
 
         <section class="desk-section" id="desk">
 
-            <div class="desk-heading">
+            <div class="desk-world">
 
-                <h1>Welcome to my desk!</h1>
-
-                <p>
-                    Pick things up, move around
-                    and discover what's hiding here.
-                </p>
-
-            </div>
+                <img
+                    class="desk-illustration"
+                    src="imagens - cópia/secretaria.png"
+                    alt="My hand-drawn creative workspace"
+                    draggable="false"
+                >
 
 
-            <!-- THREE.JS CANVAS -->
+                <!-- COMPUTER -->
 
-            <div id="desk-container">
-
-                <canvas id="desk-canvas"></canvas>
-
-                <div id="loading-screen">
-                    <p>Getting my desk ready...</p>
-                </div>
-
-                <div id="object-label" hidden></div>
-
-            </div>
+                <a
+                    class="hotspot computer"
+                    href="work.html"
+                    aria-label="Explore my websites"
+                >
+                    <span class="object-note">
+                        websites!
+                    </span>
+                </a>
 
 
-            <!-- DESK CONTROLS -->
+                <!-- BOOKS -->
 
-            <div class="desk-controls">
+                <a
+                    class="hotspot books"
+                    href="work.html"
+                    aria-label="Explore my design projects"
+                >
+                    <span class="object-note">
+                        design projects
+                    </span>
+                </a>
 
-                <button id="toggle-light">
-                    Light on / off
+
+                <!-- PHOTOGRAPHY BOARD -->
+
+                <a
+                    class="hotspot photographs"
+                    href="sketches.html"
+                    aria-label="Explore my photography"
+                >
+                    <span class="object-note">
+                        photography
+                    </span>
+                </a>
+
+
+                <!-- SKETCHBOOK -->
+
+                <a
+                    class="hotspot sketchbook"
+                    href="sketches.html"
+                    aria-label="Explore my sketchbook"
+                >
+                    <span class="object-note">
+                        my sketchbook
+                    </span>
+                </a>
+
+
+                <!-- PLANT -->
+
+                <button
+                    class="hotspot plant"
+                    type="button"
+                    aria-label="My little plant"
+                    data-object="plant"
+                >
+                    <span class="object-note">
+                        grow!
+                    </span>
                 </button>
 
-                <div class="light-colors">
 
-                    <button
-                        class="color-button warm"
-                        data-color="#ffe4b5"
-                        aria-label="Warm light">
-                    </button>
+                <!-- FLOWERS -->
 
-                    <button
-                        class="color-button pink"
-                        data-color="#ff85b3"
-                        aria-label="Pink light">
-                    </button>
-
-                    <button
-                        class="color-button blue"
-                        data-color="#729bff"
-                        aria-label="Blue light">
-                    </button>
-
-                    <button
-                        class="color-button green"
-                        data-color="#9bdfaa"
-                        aria-label="Green light">
-                    </button>
-
-                </div>
-
-                <button id="reset-camera">
-                    Reset view
+                <button
+                    class="hotspot flowers"
+                    type="button"
+                    aria-label="Flowers"
+                    data-object="flowers"
+                >
+                    <span class="object-note">
+                        little joys
+                    </span>
                 </button>
 
-                <button id="reset-objects">
-                    Tidy up!
+
+                <!-- CRYSTALS -->
+
+                <button
+                    class="hotspot crystals"
+                    type="button"
+                    aria-label="Crystals"
+                    data-object="crystals"
+                >
+                    <span class="object-note">
+                        shiny things
+                    </span>
+                </button>
+
+
+                <!-- PENCILS -->
+
+                <button
+                    class="hotspot pencils"
+                    type="button"
+                    aria-label="Drawing tools"
+                    data-object="pencils"
+                >
+                    <span class="object-note">
+                        let's draw!
+                    </span>
+                </button>
+
+
+                <!-- CHAIR -->
+
+                <button
+                    class="hotspot chair"
+                    type="button"
+                    aria-label="My chair"
+                    data-object="chair"
+                >
+                    <span class="object-note">
+                        take a seat!
+                    </span>
                 </button>
 
             </div>
 
-
-            <!-- INSTRUCTIONS -->
-
-            <div class="desk-instructions">
-
-                <span>Drag the background to look around.</span>
-
-                <span>Scroll to zoom.</span>
-
-                <span>Drag objects to move them.</span>
-
-                <span>Double click to explore.</span>
-
-            </div>
+            <p class="desk-caption">
+                a little corner of my world...
+            </p>
 
         </section>
 
     </main>
 
 
-    <!-- OBJECT INSPECTION -->
-
-    <dialog id="object-viewer">
-
-        <button id="close-viewer" aria-label="Close">
-            ×
-        </button>
-
-        <h2 id="viewer-title"></h2>
-
-        <div id="viewer-content"></div>
-
-        <a id="viewer-link" hidden>
-            Explore project ↗
-        </a>
-
-    </dialog>
-
-
     <!-- FOOTER -->
 
     <footer>
 
-        <span>Made with curiosity & a little chaos.</span>
+        <p>made with love & curiosity ♡</p>
 
-        <a href="#home">Back to top ↑</a>
-
-        <span>Marta © 2026</span>
+        <a href="#home">back to top ↑</a>
 
     </footer>
 
 
-    <!-- JAVASCRIPT -->
-
     <script src="script.js" defer></script>
-
-    <script type="module" src="desk.js"></script>
 
 </body>
 
 </html>
-
