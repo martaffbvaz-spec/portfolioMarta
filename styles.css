@@ -650,3 +650,75 @@ button:focus-visible {
 
 }
 
+
+/* NOVA COMPOSIÇÃO */
+
+body {
+    background: #f5f4eb;
+}
+
+.navigation {
+    padding: 20px 4%;
+}
+
+.menu a {
+    font-size: 19px;
+    font-weight: 400;
+    transform: none !important;
+}
+
+.menu a::after {
+    display: none;
+}
+
+/* MARTA */
+
+.intro {
+    padding: 20px 5% 10px;
+}
+
+.marta-title {
+    width: 75%;
+    max-width: 900px;
+    max-height: none;
+    height: auto;
+}
+
+/* SECRETÁRIA MAIS PEQUENA */
+
+.desk-section {
+    padding: 20px 5%;
+}
+
+.desk-world {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.desk-illustration {
+    width: 100%;
+    height: auto;
+}
+
+/* RETIRAR TEXTOS E EFEITOS */
+
+.object-note,
+.desk-caption,
+.floating-doodle,
+.little-message {
+    display: none !important;
+}
+
+/* SEM ANIMAÇÕES */
+
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+html {
+    scroll-behavior: auto;
+}
