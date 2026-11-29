@@ -1,57 +1,269 @@
 
-// Select the lightbox
+// ========================================
+// MARTA — INTERACTIVE PORTFOLIO
+// ========================================
 
-const dialog = document.querySelector("dialog");
-const dialogImage = dialog.querySelector("img");
-const closeButton = dialog.querySelector("button");
+document.addEventListener("DOMContentLoaded", () => {
 
+    const enterButton = document.querySelector(".enter-button");
+    const deskSection = document.querySelector(".desk-section");
 
-// Open image
-
-function openImage(image) {
-
-    dialogImage.src = image.src;
-    dialogImage.alt = image.alt;
-
-    dialog.showModal();
-
-}
+    const viewer = document.getElementById("object-viewer");
+    const viewerTitle = document.getElementById("viewer-title");
+    const viewerContent = document.getElementById("viewer-content");
+    const viewerLink = document.getElementById("viewer-link");
+    const closeViewer = document.getElementById("close-viewer");
 
 
-// Gallery interactions
+    // ========================================
+    // ENTER MY WORLD
+    // ========================================
 
-const galleryImages = document.querySelectorAll(".gallery img");
+    if (enterButton && deskSection) {
 
-galleryImages.forEach((image) => {
+        enterButton.addEventListener("click", (event) => {
 
-    image.addEventListener("click", () => {
-        openImage(image);
+            event.preventDefault();
+
+            deskSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    }
+
+
+    // ========================================
+    // SMOOTH NAVIGATION
+    // ========================================
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const href = link.getAttribute("href");
+
+            if (href === "#") return;
+
+            const target = document.querySelector(href);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        });
+
     });
 
-    image.addEventListener("keydown", (event) => {
 
-        if (event.key === "Enter") {
-            openImage(image);
+    // ========================================
+    // OPEN OBJECT / PROJECT
+    // ========================================
+
+    window.openProject = function(project) {
+
+        if (!viewer || !viewerTitle || !viewerContent) return;
+
+        viewerTitle.textContent = project.title || "";
+
+        viewerContent.replaceChildren();
+
+        if (project.type === "image") {
+
+            const image = document.createElement("img");
+
+            image.src = project.src;
+            image.alt = project.title || "";
+
+            viewerContent.appendChild(image);
+
         }
 
-    });
+        else if (project.type === "website") {
 
-});
+            const iframe = document.createElement("iframe");
+
+            iframe.src = project.src;
+            iframe.title = project.title || "Website";
+            iframe.loading = "lazy";
+
+            viewerContent.appendChild(iframe);
+
+        }
+
+        else if (project.type === "video") {
+
+            const video = document.createElement("video");
+
+            video.src = project.src;
+            video.controls = true;
+            video.playsInline = true;
+
+            viewerContent.appendChild(video);
+
+        }
+
+        else if (project.type === "gallery") {
+
+            (project.images || []).forEach(src => {
+
+                const image = document.createElement("img");
+
+                image.src = src;
+                image.alt = project.title || "";
+                image.loading = "lazy";
+                image.style.marginBottom = "20px";
+
+                viewerContent.appendChild(image);
+
+            });
+
+        }
+
+        else if (project.type === "text") {
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = project.text || "";
+            paragraph.style.lineHeight = "1.7";
+
+            viewerContent.appendChild(paragraph);
+
+        }
 
 
-// Close lightbox
+        // EXTERNAL LINK
 
-closeButton.addEventListener("click", () => {
-    dialog.close();
-});
+        if (viewerLink) {
+
+            if (project.link) {
+
+                viewerLink.href = project.link;
+                viewerLink.textContent = "Visit project ↗";
+                viewerLink.target = "_blank";
+                viewerLink.rel = "noopener noreferrer";
+                viewerLink.hidden = false;
+
+            } else {
+
+                viewerLink.hidden = true;
+
+            }
+
+        }
 
 
-// Close when clicking outside the image
+        if (!viewer.open) {
 
-dialog.addEventListener("click", (event) => {
+            viewer.showModal();
 
-    if (event.target === dialog) {
-        dialog.close();
+        }
+
+        document.body.style.overflow = "hidden";
+
+    };
+
+
+    // ========================================
+    // CLOSE PROJECT
+    // ========================================
+
+    if (viewer) {
+
+        if (closeViewer) {
+
+            closeViewer.addEventListener("click", () => {
+
+                viewer.close();
+
+            });
+
+        }
+
+        viewer.addEventListener("click", event => {
+
+            if (event.target === viewer) {
+
+                viewer.close();
+
+            }
+
+        });
+
+        viewer.addEventListener("close", () => {
+
+            document.body.style.overflow = "";
+
+            if (viewerContent) {
+
+                viewerContent.replaceChildren();
+
+            }
+
+        });
+
     }
+
+
+    // ========================================
+    // OBJECT HOVER LABEL
+    // ========================================
+
+    window.showObjectLabel = function(text, x, y) {
+
+        const label = document.getElementById("object-label");
+
+        if (!label) return;
+
+        label.textContent = text;
+        label.style.left = `${x + 15}px`;
+        label.style.top = `${y + 15}px`;
+        label.hidden = false;
+
+    };
+
+
+    window.hideObjectLabel = function() {
+
+        const label = document.getElementById("object-label");
+
+        if (label) {
+
+            label.hidden = true;
+
+        }
+
+    };
+
+
+    // ========================================
+    // LIGHT COLOR BUTTONS
+    // ========================================
+
+    const colorButtons = document.querySelectorAll(".color-button");
+
+    colorButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            colorButtons.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            button.classList.add("active");
+
+        });
+
+    });
 
 });
