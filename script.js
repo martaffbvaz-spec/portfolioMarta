@@ -1,268 +1,319 @@
 
-// ========================================
-// MARTA — INTERACTIVE PORTFOLIO
-// ========================================
+// ==========================================
+// MARTA — MY LITTLE CREATIVE WORLD
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const enterButton = document.querySelector(".enter-button");
-    const deskSection = document.querySelector(".desk-section");
+    const desk = document.querySelector(".desk-world");
+    const hotspots = document.querySelectorAll(".hotspot");
 
-    const viewer = document.getElementById("object-viewer");
-    const viewerTitle = document.getElementById("viewer-title");
-    const viewerContent = document.getElementById("viewer-content");
-    const viewerLink = document.getElementById("viewer-link");
-    const closeViewer = document.getElementById("close-viewer");
+    if (!desk) return;
 
 
-    // ========================================
-    // ENTER MY WORLD
-    // ========================================
+    // ==========================================
+    // 01 — INTERACTIVE OBJECTS
+    // ==========================================
 
-    if (enterButton && deskSection) {
+    const objects = {
 
-        enterButton.addEventListener("click", (event) => {
+        plant: {
+            message: "keep growing!",
+            symbols: ["✿", "❀", "♡"],
+            color: "#a4ad77"
+        },
 
-            event.preventDefault();
+        flowers: {
+            message: "little things make me happy",
+            symbols: ["✿", "❀", "♡"],
+            color: "#e87999"
+        },
 
-            deskSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
+        crystals: {
+            message: "a little bit of magic",
+            symbols: ["✧", "✦", "⋆"],
+            color: "#9474b5"
+        },
+
+        pencils: {
+            message: "let's make something!",
+            symbols: ["✎", "✷", "☆"],
+            color: "#ed8c32"
+        },
+
+        chair: {
+            message: "stay a little longer...",
+            symbols: ["♡", "✿", "☆"],
+            color: "#e5b638"
+        }
+
+    };
+
+
+    // ==========================================
+    // 02 — CLICK ON DRAWN OBJECTS
+    // ==========================================
+
+    hotspots.forEach(hotspot => {
+
+        if (hotspot.tagName !== "BUTTON") return;
+
+        hotspot.addEventListener("click", () => {
+
+            const name = hotspot.dataset.object;
+            const object = objects[name];
+
+            if (!object) return;
+
+            hotspots.forEach(item => {
+
+                item.classList.remove("is-active");
+
             });
 
-        });
+            hotspot.classList.add("is-active");
 
-    }
+            createDoodles(hotspot, object);
 
+            showMessage(hotspot, object.message);
 
-    // ========================================
-    // SMOOTH NAVIGATION
-    // ========================================
+            setTimeout(() => {
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+                hotspot.classList.remove("is-active");
 
-        link.addEventListener("click", event => {
-
-            const href = link.getAttribute("href");
-
-            if (href === "#") return;
-
-            const target = document.querySelector(href);
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            }
+            }, 2000);
 
         });
 
     });
 
 
-    // ========================================
-    // OPEN OBJECT / PROJECT
-    // ========================================
+    // ==========================================
+    // 03 — FLOATING HAND-DRAWN SYMBOLS
+    // ==========================================
 
-    window.openProject = function(project) {
+    function createDoodles(hotspot, object) {
 
-        if (!viewer || !viewerTitle || !viewerContent) return;
+        const deskRect = desk.getBoundingClientRect();
+        const objectRect = hotspot.getBoundingClientRect();
 
-        viewerTitle.textContent = project.title || "";
+        const centerX =
+            objectRect.left -
+            deskRect.left +
+            objectRect.width / 2;
 
-        viewerContent.replaceChildren();
+        const centerY =
+            objectRect.top -
+            deskRect.top +
+            objectRect.height / 2;
 
-        if (project.type === "image") {
+        for (let i = 0; i < 7; i++) {
 
-            const image = document.createElement("img");
+            const doodle = document.createElement("span");
 
-            image.src = project.src;
-            image.alt = project.title || "";
+            doodle.className = "floating-doodle";
 
-            viewerContent.appendChild(image);
+            doodle.setAttribute("aria-hidden", "true");
 
-        }
+            doodle.textContent =
+                object.symbols[
+                    Math.floor(
+                        Math.random() * object.symbols.length
+                    )
+                ];
 
-        else if (project.type === "website") {
+            doodle.style.left = `${centerX}px`;
+            doodle.style.top = `${centerY}px`;
 
-            const iframe = document.createElement("iframe");
+            doodle.style.color = object.color;
 
-            iframe.src = project.src;
-            iframe.title = project.title || "Website";
-            iframe.loading = "lazy";
+            doodle.style.fontSize =
+                `${18 + Math.random() * 22}px`;
 
-            viewerContent.appendChild(iframe);
+            desk.appendChild(doodle);
 
-        }
+            const x = (Math.random() - 0.5) * 150;
+            const y = -40 - Math.random() * 100;
+            const rotation = (Math.random() - 0.5) * 100;
 
-        else if (project.type === "video") {
+            if (
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+            ) {
 
-            const video = document.createElement("video");
-
-            video.src = project.src;
-            video.controls = true;
-            video.playsInline = true;
-
-            viewerContent.appendChild(video);
-
-        }
-
-        else if (project.type === "gallery") {
-
-            (project.images || []).forEach(src => {
-
-                const image = document.createElement("img");
-
-                image.src = src;
-                image.alt = project.title || "";
-                image.loading = "lazy";
-                image.style.marginBottom = "20px";
-
-                viewerContent.appendChild(image);
-
-            });
-
-        }
-
-        else if (project.type === "text") {
-
-            const paragraph = document.createElement("p");
-
-            paragraph.textContent = project.text || "";
-            paragraph.style.lineHeight = "1.7";
-
-            viewerContent.appendChild(paragraph);
-
-        }
-
-
-        // EXTERNAL LINK
-
-        if (viewerLink) {
-
-            if (project.link) {
-
-                viewerLink.href = project.link;
-                viewerLink.textContent = "Visit project ↗";
-                viewerLink.target = "_blank";
-                viewerLink.rel = "noopener noreferrer";
-                viewerLink.hidden = false;
-
-            } else {
-
-                viewerLink.hidden = true;
+                doodle.remove();
+                continue;
 
             }
 
+            const animation = doodle.animate(
+
+                [
+                    {
+                        opacity: 0,
+                        transform:
+                            "translate(-50%, -50%) scale(0.3)"
+                    },
+
+                    {
+                        opacity: 1,
+                        offset: 0.25
+                    },
+
+                    {
+                        opacity: 0,
+                        transform:
+                            `translate(${x}px, ${y}px)
+                             rotate(${rotation}deg)
+                             scale(1.2)`
+                    }
+                ],
+
+                {
+                    duration: 1000 + Math.random() * 700,
+                    delay: i * 65,
+                    easing: "ease-out",
+                    fill: "both"
+                }
+
+            );
+
+            animation.onfinish = () => {
+
+                doodle.remove();
+
+            };
+
         }
-
-
-        if (!viewer.open) {
-
-            viewer.showModal();
-
-        }
-
-        document.body.style.overflow = "hidden";
-
-    };
-
-
-    // ========================================
-    // CLOSE PROJECT
-    // ========================================
-
-    if (viewer) {
-
-        if (closeViewer) {
-
-            closeViewer.addEventListener("click", () => {
-
-                viewer.close();
-
-            });
-
-        }
-
-        viewer.addEventListener("click", event => {
-
-            if (event.target === viewer) {
-
-                viewer.close();
-
-            }
-
-        });
-
-        viewer.addEventListener("close", () => {
-
-            document.body.style.overflow = "";
-
-            if (viewerContent) {
-
-                viewerContent.replaceChildren();
-
-            }
-
-        });
 
     }
 
 
-    // ========================================
-    // OBJECT HOVER LABEL
-    // ========================================
+    // ==========================================
+    // 04 — LITTLE HANDWRITTEN MESSAGES
+    // ==========================================
 
-    window.showObjectLabel = function(text, x, y) {
+    let messageTimer;
 
-        const label = document.getElementById("object-label");
+    function showMessage(hotspot, message) {
 
-        if (!label) return;
+        desk.querySelector(".little-message")?.remove();
 
-        label.textContent = text;
-        label.style.left = `${x + 15}px`;
-        label.style.top = `${y + 15}px`;
-        label.hidden = false;
+        clearTimeout(messageTimer);
 
-    };
+        const note = document.createElement("div");
+
+        note.className = "little-message";
+
+        note.textContent = message;
+
+        note.setAttribute("role", "status");
+
+        const deskRect = desk.getBoundingClientRect();
+        const objectRect = hotspot.getBoundingClientRect();
+
+        const x =
+            objectRect.left -
+            deskRect.left +
+            objectRect.width / 2;
+
+        const y =
+            objectRect.top -
+            deskRect.top;
+
+        note.style.left =
+            `${Math.max(15, Math.min(85,
+                x / deskRect.width * 100))}%`;
+
+        note.style.top =
+            `${Math.max(0, y - 45)}px`;
+
+        desk.appendChild(note);
+
+        messageTimer = setTimeout(() => {
+
+            note.remove();
+
+        }, 2200);
+
+    }
 
 
-    window.hideObjectLabel = function() {
+    // ==========================================
+    // 05 — CLOSE NOTES WHEN CLICKING OUTSIDE
+    // ==========================================
 
-        const label = document.getElementById("object-label");
+    document.addEventListener("click", event => {
 
-        if (label) {
+        if (!event.target.closest(".hotspot")) {
 
-            label.hidden = true;
+            hotspots.forEach(hotspot => {
 
-        }
-
-    };
-
-
-    // ========================================
-    // LIGHT COLOR BUTTONS
-    // ========================================
-
-    const colorButtons = document.querySelectorAll(".color-button");
-
-    colorButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            colorButtons.forEach(item => {
-
-                item.classList.remove("active");
+                hotspot.classList.remove("is-active");
 
             });
 
-            button.classList.add("active");
+            desk.querySelector(".little-message")?.remove();
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 06 — SMOOTH SCROLL
+    // ==========================================
+
+    document.querySelectorAll('a[href^="#"]')
+        .forEach(link => {
+
+            link.addEventListener("click", event => {
+
+                const id = link.getAttribute("href");
+
+                if (id === "#") return;
+
+                const target = document.querySelector(id);
+
+                if (!target) return;
+
+                event.preventDefault();
+
+                const reducedMotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches;
+
+                target.scrollIntoView({
+
+                    behavior: reducedMotion
+                        ? "auto"
+                        : "smooth"
+
+                });
+
+            });
 
         });
+
+
+    // ==========================================
+    // 07 — ESCAPE KEY
+    // ==========================================
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            hotspots.forEach(hotspot => {
+
+                hotspot.classList.remove("is-active");
+
+            });
+
+            desk.querySelector(".little-message")?.remove();
+
+        }
 
     });
 
